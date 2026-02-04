@@ -92,16 +92,112 @@
             color: #ccc;
             text-align: left;
         }
+
+        /* Tab Styles */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px auto;
+        }
+        .tab-button {
+            background-color: #2b2b2b;
+            border: 1px solid #444;
+            color: #f0f0f0;
+            padding: 12px 24px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .tab-button:hover {
+            background-color: #444;
+            transform: translateY(-2px);
+        }
+        .tab-button.active {
+            background-color: #8B0000;
+            border-color: #a00000;
+            box-shadow: 0 0 10px rgba(139, 0, 0, 0.5);
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Tips Section Styles */
+        .tips-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #2b2b2b;
+            border-radius: 12px;
+            border: 1px solid #444;
+        }
+        .tips-container h2 {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+        }
+        .tip-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #444;
+        }
+        .tip-block:last-child {
+            border-bottom: none;
+        }
+        .tip-block h3 {
+            color: #f0f0f0;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+        .tip-block p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+        .tip-block h4 {
+            color: #ff6b6b;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        .tip-block ul {
+            color: #ccc;
+            padding-left: 20px;
+            margin-top: 5px;
+            line-height: 1.6;
+        }
+        .tip-block strong {
+            color: #e0e0e0;
+        }
     </style>
 </head>
 <body>
     <header>
         <h1>Guía de Roles de Werewolf</h1>
     </header>
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="Buscar personaje por nombre...">
+
+    <div class="tabs">
+        <button class="tab-button active" onclick="openTab('roles')">Roles</button>
+        <button class="tab-button" onclick="openTab('reglas')">Reglas</button>
+        <button class="tab-button" onclick="openTab('consejos')">Consejos</button>
     </div>
-    <div class="container">
+
+    <!-- ROLES TAB -->
+    <div id="roles" class="tab-content active">
+        <div class="search-container">
+            <input type="text" id="searchInput" placeholder="Buscar personaje por nombre...">
+        </div>
+        <div class="container">
 
         <div class="character-card">
             <img src="Werewolf_pics/hombres%20lobo%20comunes.png" alt="Los Hombres Lobo Comunes">
@@ -408,11 +504,187 @@ Objetivo: Matar a todos los Hombres Lobo.</p>
         </div>
         
     </div>
+    </div> <!-- End Roles Tab -->
+
+    <!-- REGLAS TAB -->
+    <div id="reglas" class="tab-content">
+        <div class="tips-container">
+            <h2>INTRODUCCIÓN Y REGLAS</h2>
+
+            <div class="tip-block">
+                <h3>Introducción e Historia</h3>
+                <p>Hombres Lobo de Castronegro es un juego de Philippe des Pallières y Hervé Marly, para 8 a 18 jugadores, a partir de 10 años.</p>
+                <p>En lo más profundo del bosque, la pequeña aldea de Castronegro es, desde hace algún tiempo, presa de los Hombres Lobo. Todas las noches, algunos habitantes de la aldea, convertidos en Hombres Lobo por un extraño fenómeno, asesinan a sus vecinos. Los supervivientes deben superar su miedo para poder erradicar esta plaga venida de la noche de los tiempos, antes de que la aldea pierda sus últimos habitantes.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Objetivo del Juego</h3>
+                <p><strong>Para los Aldeanos:</strong> Eliminar a los Hombres Lobo.</p>
+                <p><strong>Para los Hombres Lobo:</strong> Eliminar a los Aldeanos.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Componentes y Cartas</h3>
+                <p>El juego consta de 24 cartas, incluyendo 4 Hombres Lobo, 13 Simples Aldeanos, 1 Vidente, 1 Ladrón, 1 Cazador, 1 Bruja, 1 Cupido, 1 Niña Pequeña y 1 carta de Alguacil.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Distribución Aconsejada</h3>
+                <p>Según el número de jugadores (además del narrador), se sugiere la siguiente configuración:</p>
+                <ul>
+                    <li><strong>8-11 jugadores:</strong> 2 Hombres Lobo, 1 Vidente.</li>
+                    <li><strong>12-17 jugadores:</strong> 3 Hombres Lobo, 1 Vidente.</li>
+                    <li><strong>18 jugadores:</strong> 4 Hombres Lobo, 1 Vidente. (El resto de cartas son simples aldeanos u otros especiales según se desee).</li>
+                </ul>
+            </div>
+
+            <div class="tip-block">
+                <h3>Turnos de Juego</h3>
+                
+                <h4>Puesta en escena</h4>
+                <p>Se elige un narrador para dirigir la partida. El narrador distribuye una carta a cada jugador, quienes la miran discretamente. El narrador duerme a la aldea diciendo "se hace de noche, la aldea duerme" y todos cierran los ojos.</p>
+
+                <h4>Turno de Preparación (Noche preliminar)</h4>
+                <p><strong>El Ladrón:</strong> Se despierta e intercambia cartas si lo desea.</p>
+                <p><strong>Cupido:</strong> Se despierta y designa a los dos enamorados. Luego se duerme.</p>
+                <p><strong>Los Enamorados:</strong> El narrador los despierta para que se reconozcan sin mostrarse sus cartas, y se vuelven a dormir.</p>
+                
+                <h4>Turno Normal</h4>
+                <p><strong>La Vidente:</strong> Se despierta y señala a un jugador para conocer su identidad; el narrador se la muestra.</p>
+                <p><strong>Los Hombres Lobo:</strong> Se despiertan, se reconocen y designan una víctima en silencio. Durante este turno, la Niña Pequeña puede intentar espiar.</p>
+                <p><strong>La Bruja:</strong> Se despierta. El narrador le indica la víctima y ella decide si usar la poción curativa (pulgar arriba), la venenosa (pulgar abajo) o ninguna.</p>
+
+                <h4>Amanecer</h4>
+                <p>Todo el mundo despierta. El narrador anuncia las víctimas de la noche, quienes revelan su carta y son eliminadas.</p>
+                <ul>
+                    <li>Si muere el Cazador, replica eliminando a otro.</li>
+                    <li>Si muere un Enamorado, el otro muere también.</li>
+                    <li>Si muere el Alguacil, designa sucesor.</li>
+                </ul>
+
+                <h4>Debate y Votación</h4>
+                <p>La aldea debate y busca sospechosos. Los aldeanos intentan desenmascarar lobos, y los lobos hacerse pasar por aldeanos.</p>
+                <p>A la señal, todos votan señalando a quien quieren eliminar. El más votado es linchado y eliminado del juego. En empate, decide el Alguacil (si no hay, se repite o nadie muere).</p>
+                
+                <h4>La aldea duerme</h4>
+                <p>Los supervivientes cierran los ojos y el ciclo se repite.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Condiciones de Victoria</h3>
+                <p><strong>Aldeanos:</strong> Ganan al eliminar al último Hombre Lobo.</p>
+                <p><strong>Hombres Lobo:</strong> Ganan si eliminan al último aldeano.</p>
+                <p><strong>Caso Especial:</strong> Si los enamorados son 1 Lobo y 1 Aldeano, ganan si eliminan a todos los demás.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Consejos Clave</h3>
+                <p><strong>Narrador:</strong> Tu talento crea el ambiente. Crea suspense al revelar víctimas y aviva los debates. No des pistas con la posición de tu voz o al hablar.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Orden de la partida (Guía para el Narrador)</h3>
+                
+                <h4>1. Preparación Previa de la Partida</h4>
+                <ul>
+                    <li><strong>Separación de la aldea en 2 grupos:</strong> (para el sectario) por parte del narrador. Lo verbaliza en voz alta para que lo oigan todos.</li>
+                </ul>
+
+                <h4>2. Personajes llamados SOLO la primera noche</h4>
+                <p><em>(Después pasar al punto 3)</em></p>
+                <ul>
+                    <li>Cupido enamora a dos jugadores.</li>
+                    <li>Los enamorados despiertan y se reconocen.</li>
+                    <li>Gemelas se reconocen.</li>
+                    <li>Trillizos se reconocen.</li>
+                    <li>El Niño Salvaje decide a quién imitar.</li>
+                    <li>El Cazador de Osos despierta para que el narrador lo identifique.</li>
+                    <li>El Perro Lobo despierta para comunicarle al narrador (en secreto) a qué bando pertenece.</li>
+                    <li>Los Hombres Lobo (Hombre Lobo, Hombre Lobo Feroz, Hombre Lobo Albino y Padre de los Hombres Lobo (+ Perro Lobo y Niño Salvaje si han decidido pertenecer al bando de los Lobos) despiertan y se reconocen, pero no saben quién es quién.</li>
+                    <li>Los Hombres Lobo duermen, y Hombre Lobo, Hombre Lobo Feroz y Padre de los Hombres Lobo levantan el pulgar.</li>
+                    <li>La Vidente despierta y los identifica.</li>
+                    <li>El Ángel despierta. La Vidente y la Gitana levantan el pulgar. Las identifica.</li>
+                </ul>
+
+                <h4>3. Todas las Noches</h4>
+                <p><em>(Omitir el punto 2 si no se está jugando la primera noche)</em></p>
+                <ul>
+                    <li>El Ladrón decide si roba alguna carta.</li>
+                    <li>El Zorro señala un grupo de 3 personas juntas. El narrador asiente o niega con la cabeza.</li>
+                    <li>Protector: decide a quién va a proteger o blindar en este turno.</li>
+                    <li>Todos los Hombres Lobo: despiertan y asesinan.</li>
+                    <li>(Noche sí, noche no). Hombre Lobo Feroz: Caza de nuevo él solo.</li>
+                    <li>Padre de todos los Hombres Lobo: ¿Utiliza su poder? (Sólo una vez por partida).</li>
+                    <li>La bruja decide si utiliza alguna poción.</li>
+                </ul>
+
+                <h4>4. El Día</h4>
+                <ul>
+                    <li>Descubrimiento de las víctimas.</li>
+                    <li>Gruñido (o no) del oso.</li>
+                    <li>Debate.</li>
+                    <li>Linchamiento.</li>
+                    <li>¿Sirvienta? Puede utilizar su poder o no.</li>
+                    <li>Segundo voto si el Juez lo decide.</li>
+                    <li>Cae de nuevo la noche.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONSEJOS TAB -->
+    <div id="consejos" class="tab-content">
+        <div class="tips-container">
+            <h2>CONSEJOS A LOS JUGADORES</h2>
+            
+            <div class="tip-block">
+                <h3>Los Hombres Lobo</h3>
+                <p>Una estrategia eficaz para librarse de una acusación es votar contra tu propio compañero. Hace falta no obstante que los aldeanos se den cuenta.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>La Vidente</h3>
+                <p>Cuidado, si has descubierto un Hombre Lobo, a lo mejor vale la pena descubrir tu identidad para acusar a un jugador, pero no demasiado pronto.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>La Niña Pequeña</h3>
+                <p>Es un personaje muy poderoso, pero muy angustioso de jugar. No dudes en espiar: da miedo pero hay que aprovecharlo rápidamente antes de ser eliminado.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>El Cazador</h3>
+                <p>Siempre es bueno, en caso de acusación, hacerse pasar por el Cazador.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>Cupido</h3>
+                <p>Si te designas a ti mismo como enamorado, no escojas un compañero sentimental bocazas.</p>
+            </div>
+
+            <div class="tip-block">
+                <p>Para más consejos y conocer las variantes del juego, visitad,</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>El Alguacil</h3>
+                <p>No dudes en presentarte al cargo de Alguacil, haz campaña. Pero si eres Hombre Lobo, no busques el puesto demasiado abiertamente. Muéstrate orgulloso de tu cargo, exhibe la carta en tu solapa.</p>
+            </div>
+
+            <div class="tip-block">
+                <h3>La Bruja</h3>
+                <p>Tu personaje va cobrando importancia a medida que se acerca el final de la partida. No desperdicies tus hechizos.</p>
+            </div>
+        </div>
+    </div>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const searchInput = document.getElementById('searchInput');
-        const container = document.querySelector('.container');
-        const characterCards = Array.from(container.getElementsByClassName('character-card'));
+        // Search runs only on the active tab's cards ideally, but since searching hides cards by display:none, 
+        // and tab switching toggles the parent wrapper, it's fine. 
+        // However, we should make sure we are selecting from the roles tab.
+        const rolesTab = document.getElementById('roles');
+        const characterCards = Array.from(rolesTab.getElementsByClassName('character-card'));
 
         searchInput.addEventListener('input', function() {
             const filter = searchInput.value.toLowerCase().trim();
@@ -427,6 +699,33 @@ Objetivo: Matar a todos los Hombres Lobo.</p>
             });
         });
     });
+
+    window.openTab = function(tabName) {
+        // Hide all tab contents
+        const contents = document.getElementsByClassName('tab-content');
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove('active');
+        }
+        
+        // Show the specific tab content
+        const targetTab = document.getElementById(tabName);
+        if (targetTab) {
+            targetTab.classList.add('active');
+        }
+
+        // Update button states
+        const buttons = document.getElementsByClassName('tab-button');
+        for (let i = 0; i < buttons.length; i++) {
+            // Check if this button controls the current tab
+            // Using onclick attribute check is a simple way
+            const onClick = buttons[i].getAttribute('onclick');
+            if (onClick && onClick.includes(tabName)) {
+                buttons[i].classList.add('active');
+            } else {
+                buttons[i].classList.remove('active');
+            }
+        }
+    };
 </script>
 </body>
 </html>
